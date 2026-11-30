@@ -19,6 +19,29 @@ if [ "$(id -u)" != "0" ]; then
     exit 1
 fi
 
+if ! command -v apt-get >/dev/null 2>&1; then
+    echo "[提示] 检测到当前系统不是 Debian / Ubuntu（未找到 apt-get），本调优脚本目前仅支持 Debian / Ubuntu (systemd)。"
+    if [ -f /etc/alpine-release ] || command -v apk >/dev/null 2>&1; then
+        echo "  -> 若为 Alpine Linux 极低配小鸡，请直接使用原生支持 Alpine (OpenRC) 的 Xray 纯内核版 pure.sh："
+        echo "     bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)"
+    fi
+    exit 1
+fi
+
+# 兼容 LXC / Docker 容器中 bind-mount 文件（如 /etc/fstab），避免 sed -i 报 Device or resource busy
+safe_sed_i() {
+    local expr="$1" file="$2" tmp
+    [ -f "$file" ] || return 0
+    if sed -i "$expr" "$file" 2>/dev/null; then
+        return 0
+    fi
+    tmp=$(mktemp) || return 0
+    if sed "$expr" "$file" > "$tmp" 2>/dev/null; then
+        cat "$tmp" > "$file" 2>/dev/null || true
+    fi
+    rm -f "$tmp"
+}
+
 OS_INFO=$(. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME:-Linux}" || uname -s)
 KERNEL_INFO=$(uname -r | cut -d'-' -f1)
 ARCH_INFO=$(uname -m)
@@ -199,8 +222,11 @@ run_full_tune() {
     chronyc makestep >/dev/null 2>&1 || true
 
     CURR_SWAP=$(LC_ALL=C free -m 2>/dev/null | awk '/^Swap:/ {print $2}')
+    DISK_AVAIL_MB=$(df -Pm / 2>/dev/null | awk 'NR==2 {print $4}' || echo 0)
     if [ ! -f /swapfile ] && [ "${CURR_SWAP:-0}" -lt 900 ]; then
-        if fallocate -l 1G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=1024 status=none; then
+        if [ "${DISK_AVAIL_MB:-0}" -lt 1500 ]; then
+            echo "  [提示] 根目录剩余磁盘空间仅 ${DISK_AVAIL_MB:-0}MB (< 1500MB)，已自动跳过 1GB Swap 创建以防撑爆极小盘。"
+        elif fallocate -l 1G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=1024 status=none; then
             chmod 600 /swapfile
             mkswap /swapfile >/dev/null 2>&1 || true
             if swapon /swapfile 2>/dev/null; then
@@ -538,7 +564,7 @@ run_rollback() {
     echo "[3/4] 检查并清理本脚本新建的 Swap..."
     if [ -f "${BACKUP_DIR}/swap_created_by_script" ] && [ -f /swapfile ]; then
         swapoff /swapfile 2>/dev/null || true
-        sed -i '\|/swapfile|d' /etc/fstab
+        safe_sed_i '\|/swapfile|d' /etc/fstab
         rm -f /swapfile "${BACKUP_DIR}/swap_created_by_script"
     fi
 
