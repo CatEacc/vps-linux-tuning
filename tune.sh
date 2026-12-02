@@ -107,7 +107,7 @@ if [ -z "$MODE" ]; then
     printf '\n'
     print_cateacc_logo
     printf '\n'
-    printf "  ${CYAN}猫e/acc (CatEacc)${R} ${DIM}· Linux VPS 底层内核与内存调优脚本 ${YELLOW}v1.1.1${R}\n"
+    printf "  ${CYAN}猫e/acc (CatEacc)${R} ${DIM}· Linux VPS 底层内核与内存调优脚本 ${YELLOW}v1.1.2${R}\n"
     printf "  ${GREEN}──────────────────────────────────────────────────────────${R}\n"
     printf "  ${SKY}OS:${R}       ${GREEN}${OS_INFO} (${ARCH_INFO})${R}\n"
     printf "  ${SKY}Kernel:${R}   ${GREEN}${KERNEL_INFO}${R}  ${DIM}|${R}  ${SKY}Virt:${R} ${GREEN}${VIRT_STAT}${R}  ${DIM}|${R}  ${SKY}NIC:${R} ${CYAN}${DEFAULT_IFACE}${R}\n"
