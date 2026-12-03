@@ -18,7 +18,8 @@
   <a href="#参数分档对照表"><b>内存分档表</b></a> ·
   <a href="https://github.com/CatEacc/vps-xray-runbook">Xray 套件</a> ·
   <a href="https://github.com/CatEacc/vps-singbox-runbook">sing-box 套件</a> ·
-  <a href="https://github.com/CatEacc/vps-clash-runbook">Clash 客户端</a>
+  <a href="https://github.com/CatEacc/vps-clash-runbook">Clash 客户端</a> ·
+  <a href="https://github.com/CatEacc/vps-ip-check">IP 体检与防泄漏规则</a>
 </p>
 
 <sub><b>纯 Linux VPS 底层内核与内存调优脚本</b> — 512M/1G 小内存分档防 OOM · <code>99-zzz</code> 防重启覆盖 · Hyper-V <code>hv_balloon</code> 与 GRO 修复 · 主机级 <code>nftables</code> 封禁出站 TCP 25 · 改前自动快照一键回滚</sub>
