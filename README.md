@@ -101,6 +101,43 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/mai
 
 ---
 
+## 独立工具子脚本（零侵入 · 可直接被其他脚本集成调用）
+
+本仓库附带两个独立单文件工具脚本，不修改任何代理服务配置，支持交互使用或直接命令行传参调用：
+
+### 1. 一键检测 REALITY 域名（`sni-check.sh` · 纯只读）
+内置 9 大地区非 CF 审计池 + 全球兜底池并发测速，并对自定义域名执行 **TLS 1.3 + X25519 + ALPN h2 / HTTP 200 非跳转 / 非 CF / 无国内 CDN / 大陆直连可达** 四重体检：
+
+```bash
+# 交互式并发测速 9 大地区池，并支持输入任意域名体检
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/sni-check.sh)
+
+# 直接体检指定域名（通过退出码 0，告警退出码 1，方便脚本集成判断）
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/sni-check.sh) addons.mozilla.org
+
+# 仅输出当前地区实测最低延迟的 1 个优选域名（方便其他脚本直接赋值捕获）
+BEST_SNI=$(bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/sni-check.sh) --best)
+```
+
+### 2. 一键禁用 BT / 磁力 / PT 下载（`block-bt.sh` · 防上游封机）
+通过独立 `iptables` 链（`CATEACC_BT_BLOCK`）拦截常见 BT/PT/DHT 端口及明文 P2P 载荷关键词，绝不清空原有防火墙规则，支持 systemd 开机自启与一键无痕回滚（建议同时配合 Xray / sing-box 路由层 `bittorrent` 拦截）：
+
+```bash
+# 交互菜单（开启 / 卸载 / 查看状态）
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/block-bt.sh)
+
+# 非交互一键开启封禁并持久化（适合集成到已有部署脚本）
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/block-bt.sh) enable
+
+# 查看当前拦截规则与命中计数
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/block-bt.sh) status
+
+# 一键卸载并恢复原状
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/block-bt.sh) disable
+```
+
+---
+
 ## 参数分档对照表
 
 | 物理内存档位 | `rmem_max` / `wmem_max` | `tcp_rmem` / `tcp_wmem` 上限 | `rmem_default` / `wmem_default` | `nf_conntrack_max` |
