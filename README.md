@@ -137,6 +137,24 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/mai
 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/block-bt.sh) disable
 ```
 
+### 3. Cloudflare Argo 隧道救活被墙机 / 纯内网 NAT 机（`argo-rescue.sh`）
+零成本复活被墙 IP 或无公网 IP / 端口受限 NAT 小鸡，支持**免域名临时隧道 (`trycloudflare.com`)** 与 **Zero Trust 固定隧道 (`ARGO_TOKEN`)**，systemd 守护并支持一键卸载：
+
+```bash
+# 交互菜单（临时隧道 / 固定隧道 / 查看状态 / 一键卸载）
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/argo-rescue.sh)
+
+# 非交互一键启动临时隧道，透传本机 2053 HTTPS/WS 端口
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/argo-rescue.sh) quick 2053 https
+
+# 非交互一键启动固定隧道（绑定自有域名，重启不掉域名）
+ARGO_TOKEN="eyJ..." ARGO_DOMAIN="argo.example.com" bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/argo-rescue.sh) fixed
+
+# 查看当前隧道状态与域名 / 一键卸载
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/argo-rescue.sh) status
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/argo-rescue.sh) uninstall
+```
+
 ---
 
 ## 参数分档对照表
