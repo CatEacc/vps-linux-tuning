@@ -14,7 +14,8 @@
 
 <p>
   <a href="#一键执行4-种模式--改前自动快照支持一键回滚"><b>一键调优</b></a> ·
-  <a href="#核心解决的-6-个运维痛点"><b>6 大痛点</b></a> ·
+  <a href="SNI_STATUS.md"><b>每日 SNI 存活看板</b></a> ·
+  <a href="#独立工具子脚本零侵入--可直接被其他脚本集成调用"><b>SNI 体检 / 禁 BT</b></a> ·
   <a href="#参数分档对照表"><b>内存分档表</b></a> ·
   <a href="https://github.com/CatEacc/vps-xray-runbook">Xray 套件</a> ·
   <a href="https://github.com/CatEacc/vps-singbox-runbook">sing-box 套件</a> ·
@@ -105,7 +106,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/mai
 
 本仓库附带两个独立单文件工具脚本，不修改任何代理服务配置，支持交互使用或直接命令行传参调用：
 
-### 1. 一键检测 REALITY 域名（`sni-check.sh` · 纯只读）
+### 1. 一键检测 REALITY 域名（`sni-check.sh` · 纯只读 · [查看每日自动巡检看板 `SNI_STATUS.md`](SNI_STATUS.md)）
 内置 9 大地区非 CF 审计池 + 全球兜底池并发测速，并对自定义域名执行 **TLS 1.3 + X25519 + ALPN h2 / HTTP 200 非跳转 / 非 CF / 无国内 CDN / 大陆直连可达** 四重体检：
 
 ```bash
