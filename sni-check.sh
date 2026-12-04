@@ -191,7 +191,7 @@ REGIONAL = {
         ("www.hku.hk",               "香港大学官网"),
     ]),
     "SG": ("新加坡", [
-        ("www.grab.com",          "Grab 东南亚出行"),
+        ("www.singtel.com",       "新加坡电信官网"),
         ("www.changiairport.com", "新加坡樟宜机场"),
         ("www.nus.edu.sg",        "新加坡国立大学"),
         ("www.smu.edu.sg",        "新加坡管理大学"),
@@ -213,8 +213,8 @@ REGIONAL = {
     ]),
     "EU": ("欧洲", [
         ("www.adidas.com",        "德国阿迪达斯官网"),
-        ("www.nokia.com",         "芬兰诺基亚官网"),
-        ("www.mercedes-benz.com", "梅赛德斯-奔驰官网"),
+        ("www.sorbonne-universite.fr", "法国索邦大学官网"),
+        ("www.kth.se",                 "瑞典皇家理工学院"),
         ("www.tudelft.nl",        "荷兰代尔夫特理工"),
         ("www.postgresql.org",    "PostgreSQL (奥地利)"),
     ]),
