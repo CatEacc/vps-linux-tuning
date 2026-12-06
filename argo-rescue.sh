@@ -9,8 +9,8 @@
 #   - systemd 守护进程 + 一键查看节点链接 + 一键无痕卸载回滚
 # 用法:
 #   bash argo-rescue.sh                  交互菜单
-#   bash argo-rescue.sh quick [port]     非交互一键启动临时隧道（默认转发本机 127.0.0.1:8080）
-#   ARGO_TOKEN=xxx ARGO_DOMAIN=a.com bash argo-rescue.sh fixed [port]
+#   bash argo-rescue.sh quick [port] [http|https]  非交互一键启动临时隧道（默认转发本机 https://127.0.0.1:2053）
+#   ARGO_TOKEN=xxx ARGO_DOMAIN=a.com bash argo-rescue.sh fixed   (ARGO_DOMAIN 可选；回源端口在 CF 后台配置)
 #   bash argo-rescue.sh status           查看隧道状态与当前域名/节点
 #   bash argo-rescue.sh uninstall        一键卸载并清理
 # ==============================================================================
@@ -158,7 +158,10 @@ EOF
     systemctl enable --now cateacc-argo.service
     write_info "fixed" "panel-managed" "${domain:-configured-in-cf-dashboard}" "cf-managed"
     printf "  ${GREEN}[成功]${R} Argo 固定隧道已启动并设为开机自启。\n"
-    [ -n "$domain" ] && printf "  ${CYAN}绑定域名:${R} ${WHITE}%s${R}\n" "$domain"
+    # 用 if 而不是 `[ ] && printf`：域名留空时后者让函数返回 1，在 set -e 下整个脚本以失败退出
+    if [ -n "$domain" ]; then
+        printf "  ${CYAN}绑定域名:${R} ${WHITE}%s${R}\n" "$domain"
+    fi
 }
 
 show_status() {
