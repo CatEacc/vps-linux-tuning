@@ -220,9 +220,17 @@ run_full_tune() {
     save_snapshot
     echo "[1/4] 安装基础运维组件 (chrony / nftables / fail2ban / ethtool)..."
     export DEBIAN_FRONTEND=noninteractive
-    apt-get update -y
-    apt-get install -y curl chrony nftables fail2ban python3-systemd ethtool >/dev/null 2>&1 || \
-      apt-get install -y curl chrony nftables fail2ban ethtool
+    if ! apt-get update -y; then
+        echo "[错误] apt-get update 失败：请检查软件源或网络连通性，或确认无其他 apt/dpkg 进程占用锁（可运行 ps aux | grep -E 'apt|dpkg' 排查）。"
+        exit 1
+    fi
+    if ! apt-get install -y curl chrony nftables fail2ban python3-systemd ethtool >/dev/null 2>&1; then
+        echo "  [提示] 首次装包未通过（可能是精简源缺少 python3-systemd），正在回退安装基础包..."
+        if ! apt-get install -y curl chrony nftables fail2ban ethtool; then
+            echo "[错误] 基础组件安装失败：请检查上方 apt 报错（常见原因：dpkg 锁被 unattended-upgrades 占用，等待 1 分钟或运行 dpkg --configure -a 后重试）。"
+            exit 1
+        fi
+    fi
 
     echo "[2/4] 配置 NTP 对时、1GB Swap 兜底、默认封禁出站 TCP 25 与 Journald 50M 限额..."
     systemctl enable --now chrony 2>/dev/null || true
