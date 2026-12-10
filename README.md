@@ -13,6 +13,7 @@
 [![Telegram](https://img.shields.io/badge/Telegram-%E7%8C%ABe%2Facc-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/CatCryptoMaster)
 
 <p>
+  <a href="README_EN.md"><b>English</b></a> ·
   <a href="#一键执行4-种模式--改前自动快照支持一键回滚"><b>一键调优</b></a> ·
   <a href="SNI_STATUS.md"><b>每日 SNI 存活看板</b></a> ·
   <a href="#独立工具子脚本零侵入--可直接被其他脚本集成调用"><b>SNI 体检 / 禁 BT</b></a> ·
