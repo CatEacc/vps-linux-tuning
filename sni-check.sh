@@ -176,7 +176,7 @@ run_pool_speedtest() {
     local vps_cc sni_list idx tag f1 f2 f3
     vps_cc=$( (curl -fsSm 2 https://ipinfo.io/country 2>/dev/null || curl -fsSm 2 https://ifconfig.co/country-iso 2>/dev/null || true) | tr -dc 'A-Za-z' | tr '[:lower:]' '[:upper:]' | head -c 2 )
     if [ "$best_only" != "1" ]; then
-        printf "  ${YELLOW}[选站铁律]${R} ${DIM}TLS 1.3 + H2 | HTTP 200 非跳转 | 纯源站(Direct) | 无国内 CDN | 大陆可达 | 避开 .gov${R}\n"
+        printf "  ${YELLOW}[选站铁律]${R} ${DIM}TLS 1.3 + H2 | 非跨域跳转 | 非 CF/CloudFront | 无国内 CDN | 大陆可达 | 避开 .gov${R}\n"
         printf "  ${SKY}-> 正在并发测速当前地区 (${CYAN}%s${SKY}) 9 大地区非 CF 审计池 + 全球通用兜底池...${R}\n" "${vps_cc:-GLOBAL}"
     fi
     sni_list=$(VPS_CC="$vps_cc" python3 - << 'SNIPY'
