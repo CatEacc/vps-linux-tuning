@@ -156,6 +156,17 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/mai
 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/argo-rescue.sh) uninstall
 ```
 
+### 4. SSH 登录 Telegram 实时告警（`ssh-alert.sh` · PAM 异步非阻塞）
+通过 `/etc/pam.d/sshd` 挂载 `session optional pam_exec.so`，每次有人 SSH 成功登录主力 VPS 时，后台异步向你的 Telegram Bot 推送「主机名 / 登录用户 / 来源 IP / 时间」；内置 3 秒超时与强制 `exit 0`，即使 TG 网络异常也绝不阻塞 SSH 登录：
+
+```bash
+# 一键安装并发送测试消息（交互输入 Bot Token 与 Chat ID）
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/ssh-alert.sh)
+
+# 一键无痕卸载并清理凭据
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/ssh-alert.sh) --uninstall
+```
+
 ---
 
 ## 参数分档对照表
