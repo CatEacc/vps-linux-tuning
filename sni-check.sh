@@ -144,19 +144,24 @@ try:
     if alpn != "h2":
         warns.append(f"ALPN={alpn}(非h2)")
     if http_code in (301, 302, 307, 308):
-        warns.append(f"HTTP {http_code} 跳转({location or '请使用最终落地完整域名'})")
-    if cdn != "Direct":
-        warns.append(f"背后套了 {cdn} 公共 CDN，不建议用于 REALITY")
+        loc = (location or "").strip()
+        if loc.startswith("http://") or loc.startswith("https://"):
+            loc_host = loc.split("://", 1)[1].split("/", 1)[0].split(":", 1)[0].lower()
+            if loc_host and loc_host != h.lower():
+                warns.append(f"HTTP {http_code} 跨域跳转({loc_host}，不建议用于 REALITY)")
+    if cdn in ("CF", "CloudFront"):
+        warns.append(f"背后套了 {cdn} 免费公共 CDN，不建议用于 REALITY")
     if h.endswith(".gov") or ".gov." in h:
         warns.append("含 .gov 政府后缀，不建议用于 REALITY")
     if cn_warn:
         warns.append(cn_warn)
 
     http_str = f"HTTP {http_code}" if http_code else "HTTP N/A"
+    cdn_desc = "纯源站(Direct)" if cdn == "Direct" else f"付费企业CDN({cdn})"
     if warns:
         print(f"WARN|{'; '.join(warns)} ({ver}+{alpn}, {http_str}, {rtt:.1f} ms)")
     else:
-        print(f"OK|{ver} + {alpn} | {http_str} | 纯源站(Direct) | {cn_note} ({rtt:.1f} ms)")
+        print(f"OK|{ver} + {alpn} | {http_str} | {cdn_desc} | {cn_note} ({rtt:.1f} ms)")
 except Exception as e:
     print(f"WARN|{e}")
 CHKPY
