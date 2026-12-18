@@ -8,6 +8,8 @@
 #   3) 输出最优域名:   bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/sni-check.sh) --best
 # ==============================================================================
 set -euo pipefail
+export PYTHONUTF8=1
+export PYTHONIOENCODING=utf-8
 
 if [ -t 1 ]; then
     R=$'\033[0m'; WHITE=$'\033[1;37m'; DIM=$'\033[2;37m'
