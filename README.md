@@ -1,6 +1,6 @@
 # 介绍
 
-超省心的 Linux 服务器内核调优与防封一键脚本；自动开启 BBR + fq、小内存防 OOM、封禁 TCP 25 与 SNI 测速
+最好用的 Linux VPS 内核调优一键脚本，自动开启 BBR + fq 与小内存防 OOM
 
 # 特点
 
