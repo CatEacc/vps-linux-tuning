@@ -2,7 +2,7 @@
 
 > 最后巡检时间：**2026-12-04 18:19 UTC+8**（由 GitHub Actions 每日定时自动探测，探针位置为 GitHub Ubuntu Runner）  
 > 巡检汇总：共 **47** 站 ｜ **PASS: 45** ｜ **WARN: 2**  
-> 关联一键体检脚本：`bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/sni-check.sh)`
+> 关联一键体检脚本：`bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/scripts/sni-check.sh)`
 
 ---
 

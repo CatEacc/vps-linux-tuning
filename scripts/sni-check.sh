@@ -3,9 +3,9 @@
 # CatEacc REALITY 优选 SNI 测速与域名四重体检独立脚本（纯只读 · 零配置修改）
 # 仓库: https://github.com/CatEacc/vps-linux-tuning
 # 用法:
-#   1) 交互测速与体检: bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/sni-check.sh)
-#   2) 检测指定域名:   bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/sni-check.sh) www.example.com
-#   3) 输出最优域名:   bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/sni-check.sh) --best
+#   1) 交互测速与体检: bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/scripts/sni-check.sh)
+#   2) 检测指定域名:   bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/scripts/sni-check.sh) www.example.com
+#   3) 输出最优域名:   bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/scripts/sni-check.sh) --best
 # ==============================================================================
 set -euo pipefail
 export PYTHONUTF8=1

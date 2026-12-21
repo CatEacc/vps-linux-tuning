@@ -3,8 +3,8 @@
 # CatEacc SSH 登录 Telegram 实时推送告警脚本（PAM 异步非阻塞，绝不卡死登录）
 # 仓库: https://github.com/CatEacc/vps-linux-tuning
 # 用法:
-#   安装: bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/ssh-alert.sh)
-#   卸载: bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/ssh-alert.sh) --uninstall
+#   安装: bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/scripts/ssh-alert.sh)
+#   卸载: bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/scripts/ssh-alert.sh) --uninstall
 # ==============================================================================
 set -euo pipefail
 
@@ -128,4 +128,4 @@ if curl -fsS --max-time 6 -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendM
 else
     echo "[警告] 测试消息发送失败（请检查 Bot Token / Chat ID 或网络），但已按非阻塞模式挂载，绝不会影响 SSH 正常登录。" >&2
 fi
-echo "-> 卸载命令: bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/ssh-alert.sh) --uninstall"
+echo "-> 卸载命令: bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/scripts/ssh-alert.sh) --uninstall"
