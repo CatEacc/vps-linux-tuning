@@ -2,8 +2,6 @@
 
 最好用的 Linux VPS 内核调优一键脚本，自动开启 BBR + fq 与小内存防 OOM
 
-> **自建机房推荐（含 AFF 官网同价）**：[搬瓦工 BandwagonHost（优惠码 `BWHCGLUKKB` 立减 6.77%）](https://bandwagonhost.com/aff.php?aff=86554) · [DMIT 美西 / 亚太三网优化](https://www.dmit.io/aff.php?aff=27495)
-
 ![vps-linux-tuning 底层内核调优菜单实拍](docs/tuning_preview.png)
 
 # 特点
@@ -48,6 +46,8 @@
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)
 ```
+
+> 还没买 VPS？自建机房推荐（含 AFF 官网同价）：[搬瓦工 BandwagonHost（优惠码 `BWHCGLUKKB` 立减 6.77%）](https://bandwagonhost.com/aff.php?aff=86554) · [DMIT 美西 / 亚太三网优化](https://www.dmit.io/aff.php?aff=27495)
 
 # 帮助
 
