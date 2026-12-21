@@ -2,6 +2,8 @@
 
 最好用的 Linux VPS 内核调优一键脚本，自动开启 BBR + fq 与小内存防 OOM
 
+![vps-linux-tuning 底层内核调优菜单实拍](docs/tuning_preview.png)
+
 # 特点
 
 - 快速调优 (10 秒完成)
