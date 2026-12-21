@@ -1,53 +1,43 @@
 # 介绍
 
-最好用的 Linux VPS 内核调优一键脚本，自动开启 BBR + fq 与小内存防 OOM
+新买海外 VPS 后 10 秒跑完的底层内核调优脚本：自动按物理内存分档开启 **BBR + fq**、创建 1GB Swap 防 OOM、持久化封禁出站 `TCP 25` 防拖黑，改前自动留原厂快照，随时一键无损回滚。
 
 ![vps-linux-tuning 底层内核调优菜单实拍](docs/tuning_preview.png)
 
-# 特点
+# 纯新手 3 步调优（10 秒完成，改坏能秒还原）
 
-- 快速调优 (10 秒完成)
-- 无敌好用
-- 零学习成本
-- 改前自动原厂快照，支持一键无损回滚
-- 一键启用 BBR + fq 队列调度
-- 512M / 1G / 2G+ 物理内存三档自适应缓冲
-- 自动创建 1GB Swap 防止小鸡 OOM 强杀
-- 99-zzz-network-tuning.conf 防止重启被云镜像覆盖
-- Journald 日志限容 50M 防止写爆小硬盘
-- 主机级 nftables 持久化封禁出站 TCP 25
-- 保留 465 / 587 / 993 正常加密发信不受影响
-- Hyper-V hv_balloon 动态内存排查与 GRO 修复
-- 内置独立 sni-check.sh 四重 REALITY 域名体检
-- 内置屏蔽 BT、SSH 登录告警与被墙机 Argo 救活子脚本
-- 100% 纯 Shell 明文可审计
-- 还有更多...
-
-# 设计理念
-
-设计理念为：**按内存分档、防重启覆盖、改坏能秒还原**
-
-网上很多调优脚本不管机器多大内存，一律无脑写入 64M/128M 大缓冲，512M 小鸡高并发直接 OOM 失联。
-
-本脚本严格按物理内存分档、改前自动备份原厂配置，并把出站 TCP 25 防拖黑与 Hyper-V 常见坑做成一键项，随时可零风险回滚。
-
-# 文档
-
-门户与在线防漏自检：https://cateacc.github.io/
-
-每日 SNI 存活看板：[docs/SNI_STATUS.md](docs/SNI_STATUS.md) · [English](docs/README_EN.md)
-
-原生双 ISP 家宽（美国 ATT / Verizon / 台湾 HiNet，合租/独享按需定制，私信看实测与报价）：https://t.me/yuanshenSHBot
-
-# 安装
-
-交互菜单版（4 种模式，改前自动快照）：
+### 第 1 步：复制下面命令，粘进 VPS 的 SSH 终端回车
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)
 ```
 
 > 还没买 VPS？自建机房推荐（含 AFF 官网同价）：[搬瓦工 BandwagonHost（优惠码 `BWHCGLUKKB` 立减 6.77%）](https://bandwagonhost.com/aff.php?aff=86554) · [DMIT 美西 / 亚太三网优化](https://www.dmit.io/aff.php?aff=27495)
+>
+> 需要原生双 ISP 家宽（美国 ATT / Verizon / 台湾 HiNet）或技术支持？联系 [@yuanshenSHBot](https://t.me/yuanshenSHBot)。
+
+### 第 2 步：选 `1` 一键全套调优（先看体检可选 `3`）
+
+- 选 `1` 会先自动备份原厂内核配置，再根据你的 VPS 内存大小（512M / 1G / 2G+）分档写入安全缓冲并开启 `BBR + fq`。
+- 如果你用的是 Hyper-V 虚拟化机（部分 Windows 宿主机家宽/冷门 VPS），选 `2` 可一键排查动态内存与修复 GRO 降速。
+
+### 第 3 步：想恢复原厂配置？随时选 `4` 一键回滚
+
+- 调优写入独立高优先级配置 `99-zzz-network-tuning.conf`，重启不会被云厂商镜像覆盖；需要还原时重跑脚本选 `4` 即可无损恢复到改前状态。
+
+# 核心特点
+
+- **按物理内存分档防 OOM**：拒绝无脑套 64M/128M 大缓冲，512M / 1G / 2G+ 三档自适应，并自动补 1GB Swap 与 50M 日志上限。
+- **主机级安全底线**：通过 `nftables` 持久化封禁出站 `TCP 25`（防被滥用发垃圾邮件封机），同时保留 `465 / 587 / 993` 正常加密发信。
+- **改前快照、随时回滚**：所有改动先留原厂备份，零试错成本。
+- **实用独立子脚本齐全**：内置 9 大地区非 CF REALITY 域名体检（`sni-check.sh`）、屏蔽 BT、SSH 登录告警与被墙机 Argo 救活。
+- **100% 纯 Shell 明文可审计**：无二进制黑盒，无多余依赖。
+
+# 文档与在线工具
+
+- **每日 SNI 存活看板**：[docs/SNI_STATUS.md](docs/SNI_STATUS.md)
+- **开源总门户与 100 分在线自检**：[https://cateacc.github.io/](https://cateacc.github.io/) · [在线防漏自检](https://cateacc.github.io/check.html)
+- **多语言文档**：[English](docs/README_EN.md)
 
 # 帮助
 
