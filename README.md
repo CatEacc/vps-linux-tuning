@@ -12,6 +12,24 @@
 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)
 ```
 
+如果你用 `Claude Code` / `Codex` / `Antigravity`，也可以直接装 Skill 或发提示词让 AI 帮你远程调优：
+
+```bash
+npx skills add CatEacc/vps-linux-tuning
+```
+
+<details>
+<summary>懒得手动敲命令？复制提示词发给 AI Agent（Claude Code / Codex / Antigravity），自动备份并完成调优</summary>
+
+```text
+请读取 https://github.com/CatEacc/vps-linux-tuning 的说明与 tune.sh，帮我优化这台 Linux VPS：
+1. 先跑只读体检（tune.sh 3），向我汇报当前内存、内核版本、拥塞控制与防火墙状态；
+2. 经我确认后执行一键调优（tune.sh 1），自动备份原厂配置、按内存分档开启 BBR + fq、补 1GB Swap 并封禁出站 TCP 25；
+3. 完成后验证 BBR、Swap、TCP 25 规则与 SSH 连通性，并告诉我原厂备份和一键回滚方式（tune.sh 4）。
+```
+
+</details>
+
 > 还没买 VPS？自建机房推荐（含 AFF 官网同价）：[搬瓦工 BandwagonHost（优惠码 `BWHCGLUKKB` 立减 6.77%）](https://bandwagonhost.com/aff.php?aff=86554) · [DMIT 美西 / 亚太三网优化](https://www.dmit.io/aff.php?aff=27495)
 >
 > 需要原生双 ISP 家宽（美国 ATT / Verizon / 台湾 HiNet）或技术支持？联系 [@yuanshenSHBot](https://t.me/yuanshenSHBot)。
