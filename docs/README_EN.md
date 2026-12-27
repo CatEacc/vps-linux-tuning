@@ -42,7 +42,7 @@ Before changing any kernel parameter, `tune.sh` saves a snapshot of your origina
 
 | Area | Behavior | Why It Matters |
 | :--- | :--- | :--- |
-| **Congestion Control** | Enables `BBR` + `fq` qdisc | Dramatically improves throughput and tail latency on cross-border high-RTT links |
+| **Congestion Control** | Enables `BBR` + `fq` qdisc | Improves throughput and tail latency on cross-border high-RTT links |
 | **Memory-Tiered Buffers** | Scales `rmem_max` / `wmem_max` / `tcp_rmem` / `tcp_wmem` by physical RAM | Prevents OOM kills on 512MB-1GB VPS caused by blindly pasting 64MB buffer snippets |
 | **Reboot Persistence** | Writes to `/etc/sysctl.d/99-zzz-vps-tuning.conf` | Ensures cloud-init or distro defaults do not override your tuning after reboot |
 | **Outbound TCP 25 Guard** | Independent persistent `nftables` table (`smtp-guard.service`) | Blocks outbound plaintext SMTP (`TCP 25`) to prevent spam-related VPS suspension while keeping `465`/`587`/`993` open |
