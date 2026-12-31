@@ -234,7 +234,7 @@ run_full_tune() {
         fi
     fi
 
-    echo "[2/4] 配置 NTP 对时、1GB Swap 兜底、默认封禁出站 TCP 25 与 Journald 50M 限额..."
+    echo "[2/4] 配置 NTP 对时、1GB Swap 兜底、默认封禁出站 TCP 25、防 ConfusedTCP 与 Journald 50M 限额..."
     systemctl enable --now chrony 2>/dev/null || true
     chronyc makestep >/dev/null 2>&1 || true
 
@@ -297,6 +297,38 @@ ExecStop=${NFT_BIN} delete table inet smtp_guard
 WantedBy=multi-user.target
 EOF
         systemctl daemon-reload && systemctl enable --now smtp-guard.service >/dev/null 2>&1 || true
+
+        # CVE-2026-157840 (ConfusedTCP): drop forged external ICMPv4 dest-unreachable quoting 127.0.0.6
+        if [ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null || echo 0)" != "1" ]; then
+            [ ! -f /etc/nftables.d/confused-tcp-guard.nft ] && touch "${BACKUP_DIR}/confused_tcp_guard_created_by_script"
+            cat << 'EOF' > /etc/nftables.d/confused-tcp-guard.nft
+table ip confused_tcp_guard
+delete table ip confused_tcp_guard
+table ip confused_tcp_guard {
+    chain input {
+        type filter hook input priority -10; policy accept;
+        iifname != "lo" icmp type destination-unreachable @th,160,32 0x7f000006 counter drop
+    }
+}
+EOF
+            "$NFT_BIN" -f /etc/nftables.d/confused-tcp-guard.nft 2>/dev/null || true
+            cat << EOF > /etc/systemd/system/confused-tcp-guard.service
+[Unit]
+Description=CVE-2026-157840 ConfusedTCP nftables Guard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=${NFT_BIN} -f /etc/nftables.d/confused-tcp-guard.nft
+ExecStop=${NFT_BIN} delete table ip confused_tcp_guard
+
+[Install]
+WantedBy=multi-user.target
+EOF
+            systemctl daemon-reload && systemctl enable --now confused-tcp-guard.service >/dev/null 2>&1 || true
+        fi
     fi
 
     if python3 -c "from systemd import journal" >/dev/null 2>&1; then
@@ -582,6 +614,12 @@ run_rollback() {
         systemctl disable --now smtp-guard.service >/dev/null 2>&1 || true
         nft delete table inet smtp_guard >/dev/null 2>&1 || true
         rm -f /etc/systemd/system/smtp-guard.service /etc/nftables.d/smtp-guard.nft "${BACKUP_DIR}/smtp_guard_created_by_script"
+        systemctl daemon-reload >/dev/null 2>&1 || true
+    fi
+    if [ -f "${BACKUP_DIR}/confused_tcp_guard_created_by_script" ]; then
+        systemctl disable --now confused-tcp-guard.service >/dev/null 2>&1 || true
+        nft delete table ip confused_tcp_guard >/dev/null 2>&1 || true
+        rm -f /etc/systemd/system/confused-tcp-guard.service /etc/nftables.d/confused-tcp-guard.nft "${BACKUP_DIR}/confused_tcp_guard_created_by_script"
         systemctl daemon-reload >/dev/null 2>&1 || true
     fi
 
